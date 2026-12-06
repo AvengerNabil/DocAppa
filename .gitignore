@@ -24,6 +24,13 @@ Thumbs.db
 *.tmp
 *.bak
 
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
 # Datasets & checkpoints (keep raw/processed datasets out of Git)
 data/
 dataset/
