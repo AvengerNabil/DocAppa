@@ -9,16 +9,22 @@ import AboutPage from "./pages/AboutPage";
 import PrivacyPage from "./pages/PrivacyPage";
 
 const NAV_ITEMS = [
-  { id: "home", label: "Home" },
-  { id: "skin", label: "Skin Detection" },
-  { id: "chat", label: "Chat & Voice" },
-  { id: "model", label: "Model Info" },
-  { id: "about", label: "About" },
-  { id: "privacy", label: "Privacy & Disclaimer" },
+  { id: "home", path: "/", label: "Home" },
+  { id: "skin", path: "/skin", label: "Skin Detection" },
+  { id: "chat", path: "/chat", label: "Chat & Voice" },
+  { id: "model", path: "/model", label: "Model Info" },
+  { id: "about", path: "/about", label: "About" },
+  { id: "privacy", path: "/privacy", label: "Privacy & Disclaimer" },
 ];
 
+function pageFromPath(pathname) {
+  const clean = (pathname || "/").replace(/\/+$/, "") || "/";
+  const match = NAV_ITEMS.find((item) => item.path === clean);
+  return match ? match.id : "home";
+}
+
 export default function App() {
-  const [page, setPage] = useState("home");
+  const [page, setPage] = useState(() => pageFromPath(window.location.pathname));
   const [menuOpen, setMenuOpen] = useState(false);
   const [health, setHealth] = useState(null);
 
@@ -26,10 +32,18 @@ export default function App() {
     getHealth()
       .then(setHealth)
       .catch(() => setHealth(null));
+
+    const onPopState = () => setPage(pageFromPath(window.location.pathname));
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   function navigate(id) {
-    setPage(id);
+    const target = NAV_ITEMS.find((item) => item.id === id) || NAV_ITEMS[0];
+    if (window.location.pathname !== target.path) {
+      window.history.pushState({}, "", target.path);
+    }
+    setPage(target.id);
     setMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -118,7 +132,8 @@ export default function App() {
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-5 text-center text-xs text-slate-500">
         <div className="mx-auto max-w-6xl px-4">
-          DocAppa — AI Doctor Assistant • Educational Research Prototype (Not Clinically Validated) •{" "}
+          DocAppa — AI Doctor Assistant • Educational research prototype only — NOT a clinically
+          validated diagnosis. Consult a dermatologist. •{" "}
           <button
             type="button"
             onClick={() => navigate("privacy")}
