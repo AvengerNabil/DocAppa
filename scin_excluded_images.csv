@@ -1,0 +1,4 @@
+case_id,target_label,gcs_rel_path,exclude_reason,canonical_case_id
+-1834609919572055750,Tinea,dataset/images/-2243186711511406658.png,missing,
+-9099005241992076854,Acne,dataset/images/-9111307368692396870.png,shared_image_path_deduplicated,-1712619350051039848
+2311974363421871372,Acne,dataset/images/-9111307368692396870.png,shared_image_path_deduplicated,-1712619350051039848

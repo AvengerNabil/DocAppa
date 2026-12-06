@@ -1,0 +1,65 @@
+# Virtual environments & Python caches
+.venv/
+.venv-ai/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environment secrets (never commit .env; keep .env.example)
+.env
+.env.*
+!.env.example
+
+# OS, IDE & runtime artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.gradio/
+*.log
+*.tmp
+*.bak
+
+# Datasets & checkpoints (keep raw/processed datasets out of Git)
+data/
+dataset/
+datasets/
+checkpoints/
+
+# Large model weights & binary ML artifacts (keep JSON metadata & READMEs)
+models/**/*.keras
+models/**/*.tflite
+*.h5
+*.keras
+*.tflite
+*.onnx
+*.pt
+*.pth
+*.pb
+*.pkl
+*.joblib
+*.safetensors
+
+# Large archives & local screen recordings
+*.zip
+*.tar
+*.tar.gz
+*.tar.xz
+*.tgz
+*.7z
+*.rar
+*.mp4
+
+# Scratch test scripts & generated audio/slides
+tmp*
+elevenlabs_testing*.mp3
+gtts_testing*.mp3
+final.mp3
+patient_voice_test_for_patient.mp3
+ai-doctor-voicebit-ppt.pdf
+presentation.pdf
+reportUndefinedVariable.md

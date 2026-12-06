@@ -1,0 +1,105 @@
+{
+  "seed": 42,
+  "thresholds": {
+    "phash": 6,
+    "dhash": 10
+  },
+  "verification": {
+    "unique_valid_images": 1218,
+    "all_readable": true,
+    "connected_components_crossing_splits": 0,
+    "case_ids_crossing_splits": 0,
+    "path_or_sha256_overlap_across_splits": 0,
+    "excluded_records_documented": 3
+  },
+  "total_images": 1218,
+  "total_connected_components": 550,
+  "imbalance_ratio_max_over_min": 26.71,
+  "data_limited_classes": [
+    "Seborrheic Dermatitis",
+    "Tinea"
+  ],
+  "images_per_class_per_split": {
+    "Acne": {
+      "train": 61,
+      "val": 14,
+      "test": 14,
+      "total": 89
+    },
+    "Eczema": {
+      "train": 579,
+      "val": 125,
+      "test": 124,
+      "total": 828
+    },
+    "Psoriasis": {
+      "train": 94,
+      "val": 21,
+      "test": 20,
+      "total": 135
+    },
+    "Seborrheic Dermatitis": {
+      "train": 20,
+      "val": 6,
+      "test": 5,
+      "total": 31
+    },
+    "Tinea": {
+      "train": 94,
+      "val": 21,
+      "test": 20,
+      "total": 135
+    }
+  },
+  "groups_per_class_per_split": {
+    "Acne": {
+      "train": 29,
+      "val": 7,
+      "test": 7,
+      "total": 43
+    },
+    "Eczema": {
+      "train": 259,
+      "val": 55,
+      "test": 54,
+      "total": 368
+    },
+    "Psoriasis": {
+      "train": 46,
+      "val": 10,
+      "test": 9,
+      "total": 65
+    },
+    "Seborrheic Dermatitis": {
+      "train": 10,
+      "val": 2,
+      "test": 2,
+      "total": 14
+    },
+    "Tinea": {
+      "train": 43,
+      "val": 9,
+      "test": 8,
+      "total": 60
+    }
+  },
+  "class_weights_train": {
+    "Acne": 2.780328,
+    "Eczema": 0.292919,
+    "Psoriasis": 1.804255,
+    "Seborrheic Dermatitis": 8.48,
+    "Tinea": 1.804255
+  },
+  "excluded_by_reason": {
+    "shared_image_path_deduplicated": 2,
+    "missing": 1
+  },
+  "duplicates": {
+    "total_rows": 2,
+    "by_type": {
+      "shared_image_path_across_cases": 1,
+      "perceptual_near_dup": 1
+    },
+    "cross_label": 0
+  }
+}

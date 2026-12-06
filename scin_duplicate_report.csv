@@ -1,0 +1,3 @@
+dup_type,gcs_rel_path_a,gcs_rel_path_b,case_ids_a,case_ids_b,label_a,label_b,sha256_equal,phash_dist,dhash_dist,cross_label
+shared_image_path_across_cases,dataset/images/-9111307368692396870.png,dataset/images/-9111307368692396870.png,-1712619350051039848;-9099005241992076854;2311974363421871372,-1712619350051039848;-9099005241992076854;2311974363421871372,Acne,Acne,True,0,0,False
+perceptual_near_dup,dataset/images/-2949233165118597916.png,dataset/images/6475997498668233825.png,-5113427845298536558,-5113427845298536558,Eczema,Eczema,False,2,1,False

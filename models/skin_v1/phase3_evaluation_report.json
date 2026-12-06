@@ -1,0 +1,137 @@
+{
+  "disclaimer": "Research prototype only \u2014 not a clinically validated diagnostic system.",
+  "winner": "ResNet50__focal_g2",
+  "data_limited_classes": [
+    "Seborrheic Dermatitis",
+    "Tinea"
+  ],
+  "val_threshold_selection": {
+    "gate": 0.4,
+    "conf": 0.4168,
+    "margin": 0.1,
+    "entropy": 1.2229,
+    "id_cov": 0.7540106951871658,
+    "id_acc": 0.7163120567375887,
+    "far_ood_far": 0.0,
+    "near_ood_far": 0.75625,
+    "weighted_far": 0.3025
+  },
+  "gradcam_sanity_check": {
+    "success_count": 8,
+    "fail_count": 0,
+    "errors": []
+  },
+  "independent_test_sets": {
+    "id_test_n": 183,
+    "id_macro_f1": 0.4670365250566971,
+    "id_balanced_accuracy": 0.4590322580645161,
+    "id_ece_calibrated": 0.0889495106342712,
+    "id_coverage_with_abstention": 0.819672131147541,
+    "id_accepted_accuracy": 0.7933333333333333,
+    "classification_report": {
+      "Acne": {
+        "precision": 0.5384615384615384,
+        "recall": 0.5,
+        "f1-score": 0.5185185185185185,
+        "support": 14.0
+      },
+      "Eczema": {
+        "precision": 0.8345864661654135,
+        "recall": 0.8951612903225806,
+        "f1-score": 0.8638132295719845,
+        "support": 124.0
+      },
+      "Psoriasis": {
+        "precision": 0.5,
+        "recall": 0.45,
+        "f1-score": 0.47368421052631576,
+        "support": 20.0
+      },
+      "Seborrheic Dermatitis": {
+        "precision": 0.14285714285714285,
+        "recall": 0.2,
+        "f1-score": 0.16666666666666666,
+        "support": 5.0
+      },
+      "Tinea": {
+        "precision": 0.4166666666666667,
+        "recall": 0.25,
+        "f1-score": 0.3125,
+        "support": 20.0
+      },
+      "accuracy": 0.726775956284153,
+      "macro avg": {
+        "precision": 0.48651436283015226,
+        "recall": 0.4590322580645161,
+        "f1-score": 0.4670365250566971,
+        "support": 183.0
+      },
+      "weighted avg": {
+        "precision": 0.7107912698939446,
+        "recall": 0.726775956284153,
+        "f1-score": 0.7154596572133605,
+        "support": 183.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        2,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        111,
+        6,
+        0,
+        7
+      ],
+      [
+        1,
+        9,
+        9,
+        1,
+        0
+      ],
+      [
+        3,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        10,
+        3,
+        0,
+        5
+      ]
+    ],
+    "far_ood_test": {
+      "n": 311,
+      "rejection_rate": 0.9003,
+      "false_acceptance_rate": 0.0997
+    },
+    "near_ood_test": {
+      "n": 158,
+      "rejection_rate": 0.2658,
+      "false_acceptance_rate": 0.7342
+    }
+  },
+  "robustness_stress_tests": {
+    "low_quality_val_derived": {
+      "n": 60,
+      "rejection_rate": 0.3167,
+      "false_acceptance_rate": 0.6833,
+      "limitation": "Derived via synthetic blur/dark/crop transforms from 20 scin_val images; not an independent test set."
+    }
+  },
+  "tflite_parity": {
+    "tolerance": 0.001,
+    "skin_classifier_max_abs_diff": 8.940696716308594e-07,
+    "skin_gate_max_abs_diff": 5.364418029785156e-07
+  }
+}

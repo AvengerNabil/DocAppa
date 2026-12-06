@@ -1,0 +1,20 @@
+{
+  "model_version": "scin_5class_v1",
+  "winning_run": "ResNet50__focal_g2",
+  "input_size": 224,
+  "preprocess_mode": "resnet50_caffe",
+  "temperature": 1.4873433687593491,
+  "thresholds": {
+    "gate_min_skin_prob": 0.4,
+    "min_confidence": 0.4168,
+    "min_margin": 0.1,
+    "max_entropy": 1.2229
+  },
+  "threshold_selection_methodology": "Validation-only grid search on scin_val + ood_val (far_ood & near_ood): minimize (0.6*far_ood_far + 0.4*near_ood_far) subject to id_val_coverage >= 0.75.",
+  "attribution": {
+    "scin": "Ward et al., JAMA Network Open 2024 (SCIN Data Use License; no re-identification)",
+    "imagenette320": "fastai Imagenette-320 (Apache 2.0; non-commercial ImageNet terms)",
+    "funsd": "FUNSD EPFL-LTS5 (Non-commercial research & educational)"
+  },
+  "disclaimer": "Educational research prototype only \u2014 NOT a clinically validated diagnosis. Consult a dermatologist."
+}

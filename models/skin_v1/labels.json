@@ -1,0 +1,13 @@
+{
+  "classes": [
+    "Acne",
+    "Eczema",
+    "Psoriasis",
+    "Seborrheic Dermatitis",
+    "Tinea"
+  ],
+  "data_limited_classes": [
+    "Seborrheic Dermatitis",
+    "Tinea"
+  ]
+}

@@ -1,0 +1,8 @@
+# Verified lightweight inference & Gradio 6 environment (.venv-ai, Python 3.12)
+ai-edge-litert==2.4.1
+gradio==6.33.0
+groq==1.7.0
+gTTS==2.5.4
+numpy==2.5.5
+pillow==13.0.0
+python-dotenv==1.2.4
