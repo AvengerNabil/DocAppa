@@ -16,6 +16,39 @@ const LANG_OPTIONS = [
   { value: "en", label: "English" },
 ];
 
+function renderInlineBold(text) {
+  const parts = String(text || "").split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="font-semibold text-navy-900">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
+function FormattedMessage({ content }) {
+  const lines = String(content || "").split(/\r?\n/);
+  return (
+    <div className="space-y-1.5">
+      {lines.map((raw, idx) => {
+        const line = raw.trim();
+        if (!line || /^[-*_]{3,}$/.test(line)) return <div key={idx} className="h-1" />;
+        if (/^#{1,6}\s+/.test(line)) {
+          return (
+            <div key={idx} className="pt-1 font-semibold text-navy-900">
+              {renderInlineBold(line.replace(/^#{1,6}\s+/, ""))}
+            </div>
+          );
+        }
+        return <p key={idx}>{renderInlineBold(line)}</p>;
+      })}
+    </div>
+  );
+}
+
 export default function ChatVoicePage() {
   const [language, setLanguage] = useState("auto");
   const [messages, setMessages] = useState([]);
@@ -179,13 +212,13 @@ export default function ChatVoicePage() {
               className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
             >
               <div
-                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
+                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   m.role === "user"
-                    ? "bg-navy-800 text-white"
+                    ? "whitespace-pre-wrap bg-navy-800 text-white"
                     : "border border-slate-200 bg-slate-50 text-slate-800"
                 }`}
               >
-                {m.content}
+                {m.role === "user" ? m.content : <FormattedMessage content={m.content} />}
               </div>
               {m.role === "assistant" && (
                 <button
@@ -199,7 +232,7 @@ export default function ChatVoicePage() {
                   ) : (
                     <Volume2 className="h-3.5 w-3.5" />
                   )}
-                  Listen (gTTS)
+                  Listen
                 </button>
               )}
             </div>

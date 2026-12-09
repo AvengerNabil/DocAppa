@@ -39,7 +39,7 @@ from skin_classifier import (  # noqa: E402
     predict_skin_condition,
 )
 from skin_classifier.config import DEFAULT_DISCLAIMER  # noqa: E402
-from voice_of_the_doctor import text_to_speech_with_gtts  # noqa: E402
+from voice_of_the_doctor import synthesize_speech  # noqa: E402
 from voice_of_the_patient import transcribe_with_groq  # noqa: E402
 
 ALLOWED_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
@@ -107,12 +107,17 @@ class SynthesizeRequest(BaseModel):
 
 @app.get("/health")
 def health() -> dict[str, Any]:
+    try:
+        import edge_tts  # noqa: F401
+        tts_engine = "edge-tts"
+    except ImportError:
+        tts_engine = "gtts"
     return {
         "status": "ok",
         "model_loaded": bool(_model_state["loaded"]),
         "model_error": _model_state["error"],
         "groq_configured": bool(os.environ.get("GROQ_API_KEY")),
-        "tts_engine": "gtts",
+        "tts_engine": tts_engine,
         "ffmpeg_available": bool(shutil.which("ffmpeg")),
     }
 
@@ -260,7 +265,7 @@ async def voice_transcribe(
 def voice_synthesize(req: SynthesizeRequest) -> Response:
     tmp_mp3: str | None = None
     try:
-        tmp_mp3 = text_to_speech_with_gtts(req.text, language=req.language, autoplay=False)
+        tmp_mp3 = synthesize_speech(req.text, language=req.language, autoplay=False)
         if not tmp_mp3 or not os.path.isfile(tmp_mp3):
             raise HTTPException(status_code=400, detail="Unable to synthesize empty text.")
         audio_bytes = Path(tmp_mp3).read_bytes()

@@ -5,6 +5,7 @@ python-multipart==0.0.34
 ai-edge-litert==2.4.1
 groq==1.7.0
 gTTS==2.5.4
+edge-tts>=7.0.0
 numpy==2.5.5
 pillow==13.0.0
 python-dotenv==1.2.4
