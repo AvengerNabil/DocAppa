@@ -105,7 +105,7 @@ class SynthesizeRequest(BaseModel):
     language: str = Field(default="auto")
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health() -> dict[str, Any]:
     try:
         import edge_tts  # noqa: F401

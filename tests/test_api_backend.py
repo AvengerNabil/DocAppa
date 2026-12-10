@@ -21,12 +21,17 @@ from skin_classifier import ModelNotConfiguredError  # noqa: E402
 
 def run_all() -> None:
     with TestClient(app) as client:
-        # 1) Health & Model Info
+        # 1) Health (GET + HEAD) & Model Info
         r_health = client.get("/health", headers={"Origin": "http://localhost:5173"})
         assert r_health.status_code == 200
         h = r_health.json()
         assert h["status"] == "ok" and h["model_loaded"] is True
         assert r_health.headers.get("access-control-allow-origin") == "http://localhost:5173"
+
+        r_head = client.head("/health", headers={"Origin": "http://localhost:5173"})
+        assert r_head.status_code == 200
+        assert r_head.content == b""
+        assert r_head.headers.get("access-control-allow-origin") == "http://localhost:5173"
 
         r_info = client.get("/api/model-info")
         assert r_info.status_code == 200
